@@ -1,0 +1,191 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container py-5">
+
+    <div class="form-container">
+
+        <h1>Edit Support Ticket</h1>
+
+        <p class="text-muted mb-4">
+            Update the ticket information and resolution status.
+        </p>
+
+        <!-- Edit existing support ticket -->
+        <form action="/tickets/edit/<%= ticket._id %>" method="POST">
+
+            <div class="mb-3">
+
+                <label for="title" class="form-label">
+                    Ticket Title
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       id="title"
+                       name="title"
+                       value="<%= ticket.title %>"
+                       maxlength="120"
+                       required>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label for="reportedBy" class="form-label">
+                        Reported By
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="reportedBy"
+                           name="reportedBy"
+                           value="<%= ticket.reportedBy %>"
+                           required>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label for="email" class="form-label">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           class="form-control"
+                           id="email"
+                           name="email"
+                           value="<%= ticket.email %>"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label for="category" class="form-label">
+                        Category
+                    </label>
+
+                    <select class="form-select"
+                            id="category"
+                            name="category"
+                            required>
+
+                        <% const categories = [
+                            'Networking',
+                            'Hardware',
+                            'Software',
+                            'Cybersecurity',
+                            'Account Access',
+                            'Other'
+                        ]; %>
+
+                        <% categories.forEach(category => { %>
+
+                            <option value="<%= category %>"
+                                <%= ticket.category === category ? 'selected' : '' %>>
+
+                                <%= category %>
+
+                            </option>
+
+                        <% }); %>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <label for="priority" class="form-label">
+                        Priority
+                    </label>
+
+                    <select class="form-select"
+                            id="priority"
+                            name="priority"
+                            required>
+
+                        <% ['Low', 'Medium', 'High', 'Critical'].forEach(priority => { %>
+
+                            <option value="<%= priority %>"
+                                <%= ticket.priority === priority ? 'selected' : '' %>>
+
+                                <%= priority %>
+
+                            </option>
+
+                        <% }); %>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <label for="status" class="form-label">
+                        Status
+                    </label>
+
+                    <select class="form-select"
+                            id="status"
+                            name="status"
+                            required>
+
+                        <% ['Open', 'In Progress', 'Resolved'].forEach(status => { %>
+
+                            <option value="<%= status %>"
+                                <%= ticket.status === status ? 'selected' : '' %>>
+
+                                <%= status %>
+
+                            </option>
+
+                        <% }); %>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label for="description" class="form-label">
+                    Issue Description
+                </label>
+
+                <textarea class="form-control"
+                          id="description"
+                          name="description"
+                          rows="5"
+                          maxlength="2000"
+                          required><%= ticket.description %></textarea>
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+
+                <a href="/tickets" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+<%- include('../partials/footer') %>

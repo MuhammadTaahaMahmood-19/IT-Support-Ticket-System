@@ -1,0 +1,173 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<main class="container py-5">
+
+    <!-- Directory heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Support Tickets</h1>
+            <p class="text-muted">
+                View and manage submitted IT support requests.
+            </p>
+        </div>
+
+        <% if (currentUser) { %>
+
+            <a href="/tickets/create" class="btn btn-primary">
+                + New Ticket
+            </a>
+
+        <% } else { %>
+
+            <a href="/login" class="btn btn-primary">
+                Login to Submit
+            </a>
+
+        <% } %>
+    </div>
+
+    <!-- Ticket statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <p>Total Tickets</p>
+                <h2><%= tickets.length %></h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <p>Open</p>
+                <h2>
+                    <%= tickets.filter(t => t.status === 'Open').length %>
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <p>In Progress</p>
+                <h2>
+                    <%= tickets.filter(t => t.status === 'In Progress').length %>
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <p>Resolved</p>
+                <h2>
+                    <%= tickets.filter(t => t.status === 'Resolved').length %>
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Public ticket directory -->
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Ticket Directory</h5>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Ticket Title</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Date Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <% if (tickets.length === 0) { %>
+
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                No support tickets have been submitted.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                    <% tickets.forEach(ticket => { %>
+
+                        <tr>
+                            <td>
+                                <strong><%= ticket.title %></strong>
+                            </td>
+
+                            <td><%= ticket.category %></td>
+
+                            <td>
+                                <span class="priority-<%= ticket.priority.toLowerCase() %>">
+                                    <%= ticket.priority %>
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="status-<%= ticket.status.toLowerCase().replace(' ', '-') %>">
+                                    <%= ticket.status %>
+                                </span>
+                            </td>
+
+                            <td>
+                                <%= ticket.createdAt.toLocaleDateString('en-CA') %>
+                            </td>
+
+                            <td>
+
+                                <!-- Only the owner can modify a ticket -->
+                                <% if (currentUser &&
+                                       ticket.owner &&
+                                       ticket.owner.toString() === currentUser.id) { %>
+
+                                    <a href="/tickets/edit/<%= ticket._id %>"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        action="/tickets/delete/<%= ticket._id %>"
+                                        method="POST"
+                                        class="d-inline delete-form">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                <% } else { %>
+
+                                    <span class="text-muted small">
+                                        View Only
+                                    </span>
+
+                                <% } %>
+
+                            </td>
+                        </tr>
+
+                    <% }); %>
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</main>
+
+<%- include('../partials/footer') %>

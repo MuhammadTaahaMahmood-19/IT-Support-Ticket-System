@@ -1,0 +1,125 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<main>
+
+    <!-- Main splash section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    CENTRALIZED IT SUPPORT
+                </p>
+
+                <h1>IT Support Made Simple.</h1>
+
+                <p class="hero-description">
+                    Report technical issues, manage support requests
+                    and track ticket resolutions through one
+                    centralized platform.
+                </p>
+
+                <a href="/tickets/create"
+                   class="btn btn-primary btn-lg me-2">
+                    Submit a Ticket
+                </a>
+
+                <a href="/tickets"
+                   class="btn btn-outline-light btn-lg">
+                    View Tickets
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Application features -->
+    <section class="container py-5">
+
+        <div class="text-center mb-5">
+            <h2>Support Management Features</h2>
+            <p class="text-muted">
+                Everything you need to manage technical support requests.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <span class="feature-number">01</span>
+                    <h4>Report Issues</h4>
+                    <p>
+                        Submit technical support requests with relevant
+                        descriptions, categories and priority levels.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <span class="feature-number">02</span>
+                    <h4>Manage Tickets</h4>
+                    <p>
+                        View and update existing support tickets
+                        through a centralized ticket directory.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <span class="feature-number">03</span>
+                    <h4>Track Resolutions</h4>
+                    <p>
+                        Monitor ticket progress from initial submission
+                        through to final resolution.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Supported IT categories -->
+    <section class="category-section py-5">
+        <div class="container">
+
+            <h2 class="text-center mb-4">
+                Supported IT Categories
+            </h2>
+
+            <div class="row g-3 text-center">
+
+                <div class="col-md-4">
+                    <div class="category-card">Networking</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="category-card">Hardware</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="category-card">Software</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="category-card">Cybersecurity</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="category-card">Account Access</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="category-card">Other Technical Issues</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<%- include('partials/footer') %>

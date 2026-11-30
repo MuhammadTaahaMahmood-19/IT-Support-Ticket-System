@@ -1,0 +1,298 @@
+/* Global website styling */
+
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Navigation bar */
+
+.custom-navbar {
+    background-color: #0f172a;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 24px;
+}
+
+.nav-link {
+    margin-left: 15px;
+}
+
+/* Home page splash section */
+
+.hero-section {
+    background: linear-gradient(120deg, #0f172a, #1e3a5f);
+    color: white;
+    padding: 110px 0;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-label {
+    color: #93c5fd;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero-section h1 {
+    font-size: clamp(38px, 6vw, 58px);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-size: 19px;
+    color: #cbd5e1;
+    max-width: 650px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Application buttons */
+
+.btn-primary {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* Home page feature cards */
+
+.feature-card {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 30px;
+    height: 100%;
+}
+
+.feature-number {
+    display: inline-block;
+    color: #2563eb;
+    background-color: #dbeafe;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.feature-card h4 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* IT categories */
+
+.category-section {
+    background-color: #eaf0f7;
+}
+
+.category-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #dbe3ed;
+    font-weight: 600;
+}
+
+/* Shared website footer */
+
+.site-footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 35px 0;
+}
+
+.site-footer h5 {
+    color: white;
+    font-weight: bold;
+}
+
+.site-footer p {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* Ticket statistics cards */
+
+.stat-card {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 22px;
+    height: 100%;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Ticket directory table */
+
+.table th {
+    font-size: 14px;
+    color: #475569;
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 16px;
+    font-size: 14px;
+}
+
+.table td:last-child {
+    white-space: nowrap;
+}
+
+/* Ticket priority indicators */
+
+.priority-low,
+.priority-medium,
+.priority-high,
+.priority-critical {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.priority-low {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.priority-medium {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.priority-high {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.priority-critical {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Ticket status indicators */
+
+.status-open,
+.status-in-progress,
+.status-resolved {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-open {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.status-in-progress {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-resolved {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* Create and edit ticket forms */
+
+.form-container {
+    max-width: 900px;
+    margin: auto;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.form-container h1 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    padding: 11px;
+    border-color: #cbd5e1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    .hero-section {
+        padding: 65px 0;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .nav-link {
+        margin-left: 0;
+    }
+
+    .site-footer {
+        text-align: center;
+    }
+
+}
